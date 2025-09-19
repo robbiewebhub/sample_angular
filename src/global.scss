@@ -1,0 +1,1037 @@
+// http://ionicframework.com/docs/theming/
+@import url('https://fonts.googleapis.com/css?family=Rubik:300,400,500,700');
+@import '~material-icons/iconfont/material-icons.css';
+@import '~material-icons/iconfont/outlined.css';
+
+@import '~@ionic/angular/css/core.css';
+@import '~@ionic/angular/css/normalize.css';
+@import '~@ionic/angular/css/structure.css';
+@import '~@ionic/angular/css/typography.css';
+
+@import '~@ionic/angular/css/padding.css';
+@import '~@ionic/angular/css/float-elements.css';
+@import '~@ionic/angular/css/text-alignment.css';
+@import '~@ionic/angular/css/text-transformation.css';
+@import '~@ionic/angular/css/flex-utils.css';
+
+// defining the fonts...
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap');
+
+@font-face {
+  font-family: "Edmondsans";
+  src: url('./assets/fonts/Edmondsans-Bold.otf');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Edmondsans";
+  src: url('./assets/fonts/Edmondsans-Medium.otf');
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Edmondsans";
+  src: url('./assets/fonts/Edmondsans-Regular.otf');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url('./assets/fonts/Proxima-Nova-Black.otf');
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url('./assets/fonts/Proxima-Nova-Extrabold.otf');
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url('./assets/fonts/Proxima-Nova-Bold.otf');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url('./assets/fonts/Proxima-Nova-Regular.otf');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url('./assets/fonts/Proxima-Nova-Thin.otf');
+  font-weight: 300;
+}
+
+a {
+  text-decoration: none;
+  font-size: 14px;
+  font-family: "Proxima Nova";
+  line-height: 17px;
+  font-weight: bold;
+  color: #F0F9F8;
+}
+
+.primary-button {
+  --background: var(--ion-color-primary);
+  --color: #F0F9F8;
+  font-family: "Proxima Nova";
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: bold;
+  --border-radius: 16px 16px 16px 0;
+  height: 56px;
+}
+
+.special-devider {
+  font-family: "Proxima Nova";
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 17px;
+  color: #F0F9F8;
+  display: block;
+  text-align: center;
+  position: relative;
+  margin: 20px 0;
+
+  span {
+    padding: 0 12px;
+  }
+
+  &::before {
+    height: 1px;
+    left: 0;
+    width: calc(50% - 20px);
+    top: calc(50% - .5px);
+    content: '';
+    position: absolute;
+    background-color: #F0F9F8;
+  }
+
+  &::after {
+    height: 1px;
+    right: 0;
+    width: calc(50% - 20px);
+    top: calc(50% - .5px);
+    content: '';
+    position: absolute;
+    background-color: #F0F9F8;
+  }
+}
+
+.input-item {
+  margin-top: 26px;
+
+  &:first-of-type {
+    margin-top: 0;
+  }
+
+  ion-label {
+    font-family: "Proxima Nova";
+    font-style: normal;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 19px;
+  }
+
+  ion-input {
+    --background: #EEEEEF;
+    border: 1px solid #B4B4B6;
+    border-radius: 4px;
+    text-align: left;
+    --placeholder-color: #B4B4B6;
+    --placeholder-opacity: 1;
+    font-family: "Proxima Nova";
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 19px;
+    --padding-top: 8px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-bottom: 8px;
+  }
+}
+
+.search-container {
+  &.header-md:after {
+    display: none;
+  }
+}
+
+.back-button {
+  margin: calc(var(--ion-safe-area-top) + 16px) 0 0 24px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  img {
+    width: 16px;
+  }
+
+  .label {
+    color: white;
+    font-family: "Roboto";
+    font-style: normal;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 19px;
+    padding-left: 12px;
+  }
+
+  @media screen and(min-width: 720px) {
+    margin: 5% 0 0 7.5%;
+  }
+}
+
+.basic-alert-modal .alert-wrapper {
+  --min-width: calc(100% - 150px);
+}
+
+.hide {
+  display: none;
+}
+
+.hide-new {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.search-header {
+  background-color: #fff;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: fixed;
+  // top: 0;
+  top: var(--ion-safe-area-top);
+  left: 0;
+  right: 0;
+  z-index: 99;
+
+  .testmode-indicator {
+    color: red;
+    position: absolute;
+    right: 22px;
+    top: 60px;
+    font-size: 14px;
+  }
+
+  .back-button,
+  .menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-basis: 24px;
+  }
+
+  .back-button {
+    margin: 0;
+
+    img {
+      width: 16px;
+    }
+  }
+
+  app-search-bar {
+    flex: 1;
+  }
+
+  .search-bar {
+    background: #EEEEEF;
+    border: 1px solid #B4B4B6;
+    border-radius: 16px;
+    margin: 0 24px;
+    padding: 7px 16px;
+    height: 32px;
+    flex: 1;
+    cursor: pointer;
+
+    >.input-item {
+      margin: 0;
+      height: 19px;
+      display: flex;
+      align-items: center;
+      // justify-content: space-between;
+
+      >input,
+      .dummy-search-box {
+        border: 0;
+        background: transparent;
+        font-family: "Proxima Nova";
+        font-size: 16px;
+        line-height: 19px;
+        color: rgba(0, 0, 0, 0.38);
+        // width: 120px;
+        flex-basis: calc(100% - 32px);
+        width: 100%;
+        padding: 0;
+        margin: 0 8px;
+        cursor: text;
+        // border-radius: 0;
+
+        &:focus,
+        &:hover,
+        &:active {
+          outline: none;
+        }
+      }
+
+      .icon {
+        flex-basis: 16px;
+        width: 16px;
+      }
+    }
+  }
+
+  .menu-button {
+    cursor: pointer;
+    // position: relative;
+
+    img {
+      width: 24px;
+    }
+
+    .overlay-menu {
+      position: fixed;
+      // left: 160px;
+      // top: 74.50px;
+      top: calc(var(--ion-safe-area-top) + 74.5px);
+      right: -2px;
+      width: 238px;
+      padding: 16px;
+      background: #FFFFFF;
+      border-radius: 8px 0 0 8px;
+      border: 2px solid #B4B4B6;
+
+      .overlay-menu-tip {
+        background: url('./assets/images/menu-tip.png');
+        z-index: 999;
+        // top: 63px;
+        top: calc(var(--ion-safe-area-top) + 63px);
+        position: fixed;
+        width: 20px;
+        height: 20px;
+        right: 25px;
+        background-repeat: no-repeat;
+        background-size: contain;
+      }
+
+      .menu-item {
+        cursor: pointer;
+        margin-bottom: 12px;
+
+        &:last-of-type {
+          margin-bottom: 0;
+        }
+      }
+
+      .menu-item,
+      .menu-title {
+        font-family: "Proxima Nova";
+        font-size: 16px;
+        line-height: 19px;
+        color: #000000;
+      }
+
+      .menu-title {
+        font-family: "Edmondsans";
+        font-size: 16px;
+        line-height: 16px;
+        font-weight: bold;
+        padding-top: 8px;
+      }
+
+      .menu-divider {
+        border-bottom: 1px solid #B4B4B6;
+        margin-top: 12px;
+        margin-bottom: 16px;
+      }
+    }
+  }
+
+  .menu-logo {
+    display: none;
+  }
+
+  @media screen and (min-width: 720px) {
+    height: 64px;
+
+    .testmode-indicator {
+      top: 45px;
+    }
+
+    app-back-button.hide-new {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .menu-logo {
+      display: block;
+      height: 32px;
+      cursor: pointer;
+
+      img {
+        height: 32px;
+      }
+    }
+
+    app-search-bar {
+      // flex: 0;
+      position: absolute;
+      left: calc((100% - 320px) / 2);
+    }
+
+    .search-bar {
+      width: 272px;
+    }
+  }
+}
+
+.guide-title-bar {
+  height: 56px;
+  background-color: var(--ion-color-primary);
+  margin-top: calc(var(--ion-safe-area-top) + 80px);
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  z-index: 1;
+
+  // 720 and below
+  @media screen and (max-width: 720px) {
+    &.inside-one {
+      display: none;
+    }
+  }
+
+  // 720 and above
+  @media screen and(min-width: 720px) {
+    &:not(.inside-one) {
+      display: none;
+    }
+  }
+
+  &.inside-one {
+    margin-top: 0;
+    padding: 16px 48px;
+    top: 64px;
+    left: 33.4%;
+    right: 0;
+    position: fixed;
+  }
+
+  .guide-main-title {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    width: calc(100% - 50px);
+  }
+
+  .guide-adplans-percentage {
+    color: white;
+    font-family: "Proxima Nova";
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 17px;
+    width: 50px;
+    text-align: right;
+  }
+
+  .guide-title-icon {
+    display: flex;
+    margin-right: 16px;
+
+    &.pointer {
+      cursor: pointer;
+    }
+
+    .material-icons {
+      // font-size: 16px;
+      color: white;
+    }
+  }
+
+  .guide-title {
+    color: white;
+    font-family: "Proxima Nova";
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 17px;
+    margin-right: 4px;
+    overflow: hidden;
+    width: calc(100% - 24px);
+    // text-overflow: ellipsis;
+    // white-space: nowrap;
+
+    p {
+      margin: 0;
+      padding: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  .guide-steps-collapse-icon {
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    span {
+      font-size: 32px;
+    }
+  }
+}
+
+.desktop-breadcrumb {
+  padding: 0 16px 0 15%;
+
+  .breadcrumb-step {
+    display: flex;
+    // align-items: center;
+    // justify-content: center;
+  }
+
+  .breadcrumb-item {
+    cursor: pointer;
+    color: white;
+    font-family: "Proxima Nova";
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 24px;
+    // margin-right: 16px;
+
+    /* max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-height: 30px; */
+
+    &.with-icon {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      flex: 1;
+
+      .guide-title-icon {
+        padding-right: 8px;
+        width: 24px;
+
+        .material-icons {
+          font-size: 16px;
+          color: var(--ion-color-primary);
+        }
+      }
+
+      .guide-title p {
+        margin: 0;
+      }
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &.image {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-basis: 32px;
+      width: 32px;
+      margin-right: 16px;
+    }
+
+    img {
+      display: block;
+      margin: 0;
+      width: 32px;
+    }
+  }
+}
+
+.breadcrumb {
+  background-color: var(--ion-color-primary);
+  // height: 48px;
+  // margin-top: 80px;
+  margin-top: calc(var(--ion-safe-area-top) + 80px);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  flex-wrap: wrap;
+  padding: 16px 24px;
+
+  .breadcrumb-item {
+    cursor: pointer;
+    color: white;
+    font-family: "Proxima Nova";
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 17px;
+    margin-right: 4px;
+
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-height: 30px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:last-of-type {
+      margin-right: 0;
+    }
+
+    &.image {
+      height: 17px;
+      line-height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-basis: 16px;
+      width: 16px;
+      // padding-top: 2px;
+    }
+
+    img {
+      display: block;
+      margin: 0;
+      width: 16px;
+    }
+  }
+
+  @media screen and (min-width: 720px) {
+    margin-top: 64px;
+    height: 0;
+    overflow: hidden;
+    padding: 0;
+  }
+}
+
+.filter-bar {
+  padding: 8px 24px 0;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-wrap: wrap;
+
+  @media screen and (min-width: 720px) {
+    display: none;
+  }
+}
+
+.desktop-filters {
+  margin-top: 26px;
+  padding: 0 16px 0 15%;
+
+  .filter-title {
+    font-family: "Proxima Nova";
+    font-weight: bold;
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  @media screen and (min-width: 720px) {
+    .filter-bar {
+      background-color: transparent;
+      display: flex;
+      padding: 8px 0;
+    }
+  }
+}
+
+.filter-chip {
+  background: #EEEEEF;
+  border: 1px solid #B4B4B6;
+  border-radius: 16px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  margin-right: 8px;
+  margin-bottom: 8px;
+
+  .filter-name {
+    padding: 3px 10px;
+    font-family: "Proxima Nova";
+    font-size: 16px;
+    line-height: 16px;
+    color: rgba(0, 0, 0, 0.38);
+  }
+
+  .count {
+    background-color: var(--ion-color-primary);
+    border-radius: 2px;
+    font-family: "Proxima Nova";
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 15px;
+    color: #FFFFFF;
+    margin-right: 12px;
+    height: 16px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vertical-divider {
+    height: 24px;
+    border-left: 1px solid #B4B4B6;
+  }
+
+  .close-button {
+    padding: 3px 10px;
+    cursor: pointer;
+
+    img {
+      display: block;
+      width: 12px;
+    }
+  }
+}
+
+.ion-search {
+  .searchbar-search-icon {
+    color: #ffffff !important;
+    width: 25px !important;
+    opacity: 1 !important;
+  }
+
+  .searchbar-search-icon.sc-ion-searchbar-ios {
+    padding-top: 5px !important;
+  }
+
+  input {
+    background: #008679 !important;
+    padding-left: 2.9rem !important;
+    height: 2.6rem !important;
+    font-size: 20px !important;
+    letter-spacing: 1px !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+.normal-custom-toast,
+.error-custom-toast,
+.new-custom-toast {
+  --background: var(--ion-color-primary);
+  --border-radius: 16px 16px 16px 0;
+  font-family: "Proxima Nova";
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 19.49px;
+  text-align: center;
+  --color: #F0F9F8;
+  --box-shadow: 0;
+}
+
+.new-custom-toast {
+  --background: transparent;
+  --border-radius: 0;
+  --color: var(--ion-color-primary);
+}
+
+.error-custom-toast {
+  --background: var(--ion-color-danger);
+}
+
+.guide-header {
+  background: var(--ion-color-support);
+  // background: #E2E2E2;
+  height: 48px;
+  width: 100%;
+  font-family: "Proxima Nova";
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 19px;
+  color: #2A2A31;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.step-accordion {
+  background-color: white;
+
+  .step-header {
+    background: #F5F5F5;
+    cursor: pointer;
+    height: 48px;
+    width: 100%;
+    font-family: "Proxima Nova";
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 19px;
+    color: #2A2A31;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 24px;
+    border-bottom: 1px solid #E2E2E2;
+
+    .step-checkbox {
+      color: var(--ion-color-primary);
+      display: flex;
+      align-items: center;
+    }
+
+    .step-title {
+      flex: 1;
+      // margin: 0 24px;
+      margin: 0 16px;
+    }
+
+    .step-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      // margin-right: 8px;
+
+      img {
+        // width: 16px;
+        width: 20px;
+        transition: transform 400ms ease-in-out;
+      }
+    }
+  }
+
+  .step-content {
+    font-family: "Proxima Nova";
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 19px;
+    color: #000;
+    overflow: hidden;
+    max-height: 0;
+    transition: all 300ms ease-in-out;
+
+    .step-body {
+      padding: 24px 24px 0;
+
+      &:last-of-type {
+        padding-bottom: 14px;
+      }
+    }
+
+    .step-footer {
+      height: 48px;
+      overflow: hidden;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 0 16px 0 24px;
+      border-top: 1px solid var(--ion-color-primary);
+
+      .optional-buttons {
+        display: flex;
+        align-items: center;
+      }
+
+      button {
+        background-color: transparent;
+      }
+
+      .material-icons {
+        color: var(--ion-color-primary);
+        font-size: 24px;
+        padding-left: 0;
+        padding-right: 10px;
+      }
+    }
+
+    p {
+      margin: 0;
+    }
+
+    img {
+      height: auto;
+      max-width: 100%;
+      display: block;
+      margin: 24px auto;
+      cursor: pointer;
+    }
+  }
+
+  &.active {
+    .step-header {
+      background-color: var(--ion-color-support);
+      border-bottom: 0;
+
+      .step-arrow {
+        img {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    .step-content {
+      max-height: 500px;
+      border-bottom: 1px solid #E2E2E2;
+
+      .step-body {
+        overflow-y: scroll;
+        max-height: 468px;
+      }
+    }
+  }
+}
+
+.mdc-hide {
+  opacity: 0;
+  cursor: initial;
+}
+
+.tvcheckbox {
+  .material-icons {
+    cursor: pointer;
+  }
+}
+
+.tvtext,
+.tvtext2 {
+  margin-left: 3px;
+}
+
+.tvcheckbox,
+.tvbullet,
+.tvenum {
+  display: flex;
+  align-items: center;
+
+  .material-icons {
+    color: var(--ion-color-primary);
+    // padding-right: 10px;
+    margin-right: 16px;
+  }
+}
+
+.tvlink {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+
+  .material-icons {
+    color: var(--ion-color-primary);
+    // padding-right: 10px;
+    padding-right: 16px;
+  }
+
+  .link {
+    text-decoration: underline;
+  }
+}
+
+.tvimage,
+.tvimage2 {
+  margin: 0 auto;
+}
+
+.tvenum {
+  display: flex;
+  align-items: flex-start;
+
+  .enum {
+    width: 24px;
+    min-width: 24px;
+    text-overflow: ellipsis;
+    white-space: pre-wrap;
+    color: var(--ion-color-primary);
+    margin-right: 16px;
+    text-align: center;
+  }
+}
+
+.tvappg,
+.tvprcg,
+.tvfaq,
+.tvsimg {
+  display: flex;
+  // align-items: flex-start;
+  align-items: center;
+  cursor: pointer;
+
+  .material-icons {
+    color: var(--ion-color-primary);
+    padding-right: 16px;
+  }
+
+  .link {
+    text-decoration: underline;
+    color: var(--ion-color-primary);
+  }
+}
+
+.tvalert {
+  color: var(--ion-color-primary);
+  padding-left: 10px;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.tvcheckbox,
+.tvbullet,
+.tvappg,
+.tvalert,
+.tvenum,
+.tvlink {
+  br:last-of-type {
+    display: none;
+    content: '';
+    margin: 0 !important;
+    line-height: 0important;
+  }
+}
+
+.show-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--ion-color-danger);
+  font-family: "Proxima Nova";
+  font-weight: 400;
+  padding: 0 1rem;
+  text-align: center;
+  margin-top: calc(var(--ion-safe-area-top) + 80px);
+}
+
+.task-row-link {
+  font-weight: normal;
+  font-family: "Proxima Nova";
+  font-size: 16px;
+  line-height: 19px;
+  color: #0060df;
+  text-decoration: underline;
+}
+
+.mdc-next-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--ion-color-primary);
+  margin: 8px 0;
+  cursor: pointer;
+
+  .material-icons {
+    padding-right: 8px;
+  }
+}
+
+.popup-image-modal {
+  --width: calc(100% - 30px);
+  --height: calc(100vh - 30px);
+}
